@@ -1,57 +1,249 @@
-<!doctype html>
+
+
+<!DOCTYPE html>
+
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
+
+<meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
+
 <title>My Sports Dashboard</title>
+
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#131f31;--panel2:#1a2940;--text:#f3f6fb;--muted:#a9b7ca;--line:#2b3b53;--accent:#66b3ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:22px 26px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-h1{font-size:clamp(22px,3vw,32px);margin:0;letter-spacing:.2px}.sub{color:var(--muted);font-size:13px;margin-top:4px}
-.pill{border:1px solid #35516e;border-radius:999px;padding:7px 12px;color:#cce6ff;font-size:12px}
-nav{display:flex;gap:8px;padding:14px 26px;border-bottom:1px solid var(--line);overflow:auto}
-nav button,.action{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 15px;font:inherit;cursor:pointer;white-space:nowrap}
-nav button.active{background:#24527d;border-color:#4b91ca}
-main{padding:22px 26px 36px;max-width:1500px;margin:auto}.grid{display:grid;grid-template-columns:1.05fr 1.4fr;gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
-h2{font-size:18px;margin:0 0 14px}.teamlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.team{background:var(--panel2);border-radius:11px;padding:12px}.team strong{display:block;font-size:14px}.team small{color:var(--muted)}
-.placeholder{color:var(--muted);background:var(--panel2);padding:15px;border-radius:11px;margin:9px 0;font-size:14px}
-.section{display:none}.section.active{display:block}
-.leaguegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.league{background:var(--panel2);padding:13px;border-radius:11px;font-size:14px}
-.note{font-size:12px;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:13px}
-input{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:9px;font:inherit;max-width:100%}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.leaguegrid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:16px}header,nav{padding-left:16px;padding-right:16px}}
+
+body{margin:0;background:#0b1220;color:#f3f6fb;font:16px Arial,sans-serif}
+
+header{padding:22px;background:#131f31}
+
+h1{margin:0;font-size:27px}
+
+nav{display:flex;gap:8px;padding:14px;overflow:auto;background:#131f31}
+
+button{padding:12px;border:1px solid #35516e;border-radius:9px;background:#1a2940;color:white;font-size:15px}
+
+button.active{background:#24527d}
+
+main{padding:18px;max-width:1400px;margin:auto}
+
+section{display:none}section.active{display:block}
+
+.card{background:#131f31;border:1px solid #2b3b53;border-radius:13px;padding:17px;margin-bottom:16px}
+
+.teams{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+.team,.game{background:#1a2940;padding:13px;border-radius:9px;margin-bottom:9px}
+
+small,.muted{color:#a9b7ca}
+
+.score{float:right;font-size:20px;font-weight:bold}
+
+@media(max-width:650px){.teams{grid-template-columns:repeat(2,1fr)}}
+
 </style>
+
 </head>
+
 <body>
-<header><div><h1>My Sports Dashboard</h1><div class="sub">Your teams. Your leagues. Your sports.</div></div><span class="pill">iPad landscape · Version 1</span></header>
-<nav aria-label="Main navigation">
-<button class="active" data-tab="home">Home</button><button data-tab="scores">Scores</button><button data-tab="news">News</button><button data-tab="standings">Standings</button><button data-tab="teams">My Teams</button>
+
+<header>
+
+<h1>My Sports Dashboard</h1>
+
+<p class="muted">Your teams. Your leagues. Your sports.</p>
+
+</header>
+
+<nav>
+
+<button class="active" onclick="show('home',this)">Home</button>
+
+<button onclick="show('scores',this)">Scores</button>
+
+<button onclick="show('news',this)">News</button>
+
+<button onclick="show('standings',this)">Standings</button>
+
+<button onclick="show('teams',this)">My Teams</button>
+
 </nav>
+
 <main>
-<section id="home" class="section active">
-<div class="grid">
-<div class="card"><h2>My Teams</h2><div class="teamlist" id="homeTeams"></div></div>
-<div class="card"><h2>Scores & Upcoming Games</h2><div class="placeholder">Live scores will appear here when we connect the data sources.</div><div class="placeholder">Your selected leagues: NFL · MLB · NCAA · Soccer · NBA · NHL</div></div>
-<div class="card"><h2>Sports News</h2><div class="placeholder">Team-focused headlines from selected publishers will appear here.</div></div>
-<div class="card"><h2>Coverage</h2><div class="leaguegrid"><div class="league">🏈 NFL</div><div class="league">⚾ MLB</div><div class="league">🏈 NCAA Football</div><div class="league">🏀 NCAA Men's Basketball</div><div class="league">⚽ Premier League</div><div class="league">⚽ European & World Soccer</div><div class="league">⚽ MLS</div><div class="league">🏀 NBA</div><div class="league">🏒 NHL</div></div></div>
+
+<section id="home" class="active">
+
+<div class="card"><h2>My Teams</h2><div id="homeTeams" class="teams"></div></div>
+
+<div class="card">
+
+<h2>Scores & Upcoming Games</h2>
+
+<button onclick="loadScores('homeScores','homeStatus')">Refresh Scores</button>
+
+<p id="homeStatus" class="muted">Press Refresh to check scores.</p>
+
+<div id="homeScores"></div>
+
 </div>
+
 </section>
-<section id="scores" class="section"><div class="card"><h2>Scores</h2><div class="placeholder">Scoreboard connection is the next development step. No sample scores are shown as live results.</div></div></section>
-<section id="news" class="section"><div class="card"><h2>News</h2><div class="placeholder">We'll add RSS-based headlines and source filters here. Articles will open at their original publishers.</div></div></section>
-<section id="standings" class="section"><div class="card"><h2>Standings</h2><div class="placeholder">League and conference standings will be added after we establish reliable free data sources.</div></div></section>
-<section id="teams" class="section"><div class="card"><h2>My Teams</h2><div class="teamlist" id="allTeams"></div><p class="sub">Your starting team list is built in. We'll add editable team controls in a later step.</p></div></section>
-<p class="note">This is the first published dashboard shell. It does not yet fetch live scores, standings, or news. Data connections will be added in later steps.</p>
+
+<section id="scores">
+
+<div class="card">
+
+<h2>Scores & Schedules</h2>
+
+<p class="muted">Scoreboards from ESPN public data.</p>
+
+<button onclick="loadScores('scoreResults','scoreStatus')">Refresh Scores</button>
+
+<p id="scoreStatus" class="muted">Not refreshed yet.</p>
+
+<div id="scoreResults"></div>
+
+</div>
+
+</section>
+
+<section id="news"><div class="card"><h2>Sports News</h2><p class="muted">Selected-source news feeds are coming in a later update.</p></div></section>
+
+<section id="standings"><div class="card"><h2>Standings</h2><p class="muted">League standings are coming in a later update.</p></div></section>
+
+<section id="teams"><div class="card"><h2>My Teams</h2><div id="allTeams" class="teams"></div></div></section>
+
 </main>
+
 <script>
-const teams=[["🏈","Pittsburgh Steelers","NFL"],["⚾","San Francisco Giants","MLB"],["⚽","Manchester United","Premier League"],["⚽","US Men's National Team","International Soccer"],["🏈","New Mexico Lobos","NCAA Football"],["🏀","New Mexico Lobos","NCAA Men's Basketball"]];
-function renderTeams(id){document.getElementById(id).innerHTML=teams.map(t=>`<div class="team"><strong>${t[0]} ${t[1]}</strong><small>${t[2]}</small></div>`).join("")}
+
+const teams=[
+
+["🏈 Pittsburgh Steelers","NFL"],
+
+["⚾ San Francisco Giants","MLB"],
+
+["⚽ Manchester United","Premier League"],
+
+["⚽ US Men's National Team","International Soccer"],
+
+["🏈 New Mexico Lobos","NCAA Football"],
+
+["🏀 New Mexico Lobos","NCAA Men's Basketball"]
+
+];
+
+function renderTeams(id){
+
+document.getElementById(id).innerHTML=teams.map(t=>
+
+`<div class="team"><b>${t[0]}</b><br><small>${t[1]}</small></div>`).join("");
+
+}
+
 renderTeams("homeTeams");renderTeams("allTeams");
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")}));
+
+function show(id,button){
+
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
+document.getElementById(id).classList.add("active");
+
+button.classList.add("active");
+
+}
+
+const leagues=[
+
+["NFL","football","nfl"],
+
+["MLB","baseball","mlb"],
+
+["NCAA Football","football","college-football"],
+
+["NCAA Men's Basketball","basketball","mens-college-basketball"],
+
+["Premier League","soccer","eng.1"],
+
+["La Liga","soccer","esp.1"],
+
+["Bundesliga","soccer","ger.1"],
+
+["Serie A","soccer","ita.1"],
+
+["MLS","soccer","usa.1"],
+
+["NBA","basketball","nba"],
+
+["NHL","hockey","nhl"]
+
+];
+
+async function loadScores(target,status){
+
+const output=document.getElementById(target);
+
+const message=document.getElementById(status);
+
+output.innerHTML="Loading scoreboards...";
+
+message.textContent="Checking ESPN data...";
+
+const results=await Promise.allSettled(leagues.map(async l=>{
+
+const url=`https://site.api.espn.com/apis/site/v2/sports/${l[1]}/${l[2]}/scoreboard`;
+
+const response=await fetch(url);
+
+if(!response.ok)throw Error(l[0]);
+
+return {name:l[0],data:await response.json()};
+
+}));
+
+let html="",success=0,failed=[];
+
+results.forEach((r,i)=>{
+
+if(r.status==="rejected"){failed.push(leagues[i][0]);return;}
+
+success++;
+
+const events=r.value.data.events||[];
+
+if(!events.length)return;
+
+html+=`<h3>${r.value.name}</h3>`;
+
+events.forEach(e=>{
+
+const competitors=e.competitions?.[0]?.competitors||[];
+
+const names=competitors.map(c=>c.team?.displayName||c.team?.name||"Team");
+
+const scores=competitors.map(c=>c.score??"—");
+
+const state=e.status?.type?.shortDetail||"Scheduled";
+
+html+=`<div class="game"><span><b>${names.join(" vs ")}</b><br><small>${state}</small></span><span class="score">${scores.join(" – ")}</span></div>`;
+
+});
+
+});
+
+output.innerHTML=html||"No games returned for these leagues today.";
+
+message.textContent=`Loaded ${success} of ${leagues.length} leagues. ${new Date().toLocaleTimeString()}.`;
+
+if(failed.length)message.textContent+=` Unavailable: ${failed.join(", ")}.`;
+
+}
+
 </script>
-</body></html>
+
+</body>
+
+</html>
