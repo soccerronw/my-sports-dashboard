@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>My Sports Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f31;--panel2:#1a2940;--text:#f3f6fb;--muted:#a9b7ca;--line:#2b3b53;--accent:#66b3ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 26px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(22px,3vw,32px);margin:0;letter-spacing:.2px}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.pill{border:1px solid #35516e;border-radius:999px;padding:7px 12px;color:#cce6ff;font-size:12px}
+nav{display:flex;gap:8px;padding:14px 26px;border-bottom:1px solid var(--line);overflow:auto}
+nav button,.action{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 15px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button.active{background:#24527d;border-color:#4b91ca}
+main{padding:22px 26px 36px;max-width:1500px;margin:auto}.grid{display:grid;grid-template-columns:1.05fr 1.4fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+h2{font-size:18px;margin:0 0 14px}.teamlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.team{background:var(--panel2);border-radius:11px;padding:12px}.team strong{display:block;font-size:14px}.team small{color:var(--muted)}
+.placeholder{color:var(--muted);background:var(--panel2);padding:15px;border-radius:11px;margin:9px 0;font-size:14px}
+.section{display:none}.section.active{display:block}
+.leaguegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.league{background:var(--panel2);padding:13px;border-radius:11px;font-size:14px}
+.note{font-size:12px;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:13px}
+input{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:9px;font:inherit;max-width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.leaguegrid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:16px}header,nav{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header><div><h1>My Sports Dashboard</h1><div class="sub">Your teams. Your leagues. Your sports.</div></div><span class="pill">iPad landscape · Version 1</span></header>
+<nav aria-label="Main navigation">
+<button class="active" data-tab="home">Home</button><button data-tab="scores">Scores</button><button data-tab="news">News</button><button data-tab="standings">Standings</button><button data-tab="teams">My Teams</button>
+</nav>
+<main>
+<section id="home" class="section active">
+<div class="grid">
+<div class="card"><h2>My Teams</h2><div class="teamlist" id="homeTeams"></div></div>
+<div class="card"><h2>Scores & Upcoming Games</h2><div class="placeholder">Live scores will appear here when we connect the data sources.</div><div class="placeholder">Your selected leagues: NFL · MLB · NCAA · Soccer · NBA · NHL</div></div>
+<div class="card"><h2>Sports News</h2><div class="placeholder">Team-focused headlines from selected publishers will appear here.</div></div>
+<div class="card"><h2>Coverage</h2><div class="leaguegrid"><div class="league">🏈 NFL</div><div class="league">⚾ MLB</div><div class="league">🏈 NCAA Football</div><div class="league">🏀 NCAA Men's Basketball</div><div class="league">⚽ Premier League</div><div class="league">⚽ European & World Soccer</div><div class="league">⚽ MLS</div><div class="league">🏀 NBA</div><div class="league">🏒 NHL</div></div></div>
+</div>
+</section>
+<section id="scores" class="section"><div class="card"><h2>Scores</h2><div class="placeholder">Scoreboard connection is the next development step. No sample scores are shown as live results.</div></div></section>
+<section id="news" class="section"><div class="card"><h2>News</h2><div class="placeholder">We'll add RSS-based headlines and source filters here. Articles will open at their original publishers.</div></div></section>
+<section id="standings" class="section"><div class="card"><h2>Standings</h2><div class="placeholder">League and conference standings will be added after we establish reliable free data sources.</div></div></section>
+<section id="teams" class="section"><div class="card"><h2>My Teams</h2><div class="teamlist" id="allTeams"></div><p class="sub">Your starting team list is built in. We'll add editable team controls in a later step.</p></div></section>
+<p class="note">This is the first published dashboard shell. It does not yet fetch live scores, standings, or news. Data connections will be added in later steps.</p>
+</main>
+<script>
+const teams=[["🏈","Pittsburgh Steelers","NFL"],["⚾","San Francisco Giants","MLB"],["⚽","Manchester United","Premier League"],["⚽","US Men's National Team","International Soccer"],["🏈","New Mexico Lobos","NCAA Football"],["🏀","New Mexico Lobos","NCAA Men's Basketball"]];
+function renderTeams(id){document.getElementById(id).innerHTML=teams.map(t=>`<div class="team"><strong>${t[0]} ${t[1]}</strong><small>${t[2]}</small></div>`).join("")}
+renderTeams("homeTeams");renderTeams("allTeams");
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")}));
+</script>
+</body></html>
